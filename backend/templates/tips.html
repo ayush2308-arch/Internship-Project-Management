@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Master - Complete Preparation Guide</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Additional Tips Page Specific Styles */
+        .tips-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #9333ea 100%);
+            padding: 120px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tips-hero::before {
+            content: '💡';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            font-size: 300px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .tips-hero::after {
+            content: '🎯';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 300px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .tips-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tips-hero p {
+            font-size: 1.8rem;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease 0.2s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-tracker {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 20px;
+            background: white;
+            flex-wrap: wrap;
+        }
+
+        .progress-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .progress-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-item p {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .tips-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .tips-category {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tips-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .tips-category:hover {
+            transform: translateX(10px);
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.15);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-header h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin: 0;
+            flex: 1;
+        }
+
+        .difficulty-badge {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .beginner { background: #e8f5e9; color: #2e7d32; }
+        .intermediate { background: #fff3e0; color: #f57c00; }
+        .advanced { background: #ffebee; color: #c62828; }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .tips-list li {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .tips-list li:hover {
+            background: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.1);
+        }
+
+        .tips-list li::before {
+            content: '✓';
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .practice-section {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            padding: 60px 20px;
+            margin: 60px 0;
+            color: white;
+        }
+
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .practice-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .practice-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .practice-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .practice-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .practice-btn {
+            background: white;
+            color: #243b55;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .practice-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .resources-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .resources-section h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .resource-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .resource-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .resource-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .resource-link:hover {
+            gap: 10px;
+        }
+
+        .success-stories {
+            background: white;
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+
+        .stories-slider {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: #667eea #f0f0f0;
+        }
+
+        .stories-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .stories-slider::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .stories-slider::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+
+        .story-card {
+            min-width: 300px;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .story-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: #667eea;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .story-card p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-name {
+            font-weight: 700;
+            color: #333;
+        }
+
+        .company-placed {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .quiz-section {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .quiz-option:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .footer-tips {
+            background: #020617;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .footer-tips p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .tips-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .tips-hero p {
+                font-size: 1.2rem;
+            }
+
+            .category-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Footer Buttons - YEH ADD KARO */
+.btn {
+    background: white !important;
+    color: #1e1e4d !important;
+    padding: 14px 35px !important;
+    border-radius: 50px !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+    font-size: 1.1rem !important;
+    display: inline-block !important;
+    border: 2px solid transparent !important;
+    transition: all 0.4s ease !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2) !important;
+    letter-spacing: 0.5px !important;
+}
+
+.btn:hover {
+    background: transparent !important;
+    color: white !important;
+    border-color: white !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 15px 30px rgba(255,255,255,0.2) !important;
+}
+
+/* Student login ko thoda different shade */
+.btn.student {
+    background: #ffd700 !important;  /* Golden color */
+    color: #1e1e4d !important;
+}
+
+.btn.student:hover {
+    background: transparent !important;
+    color: #ffd700 !important;
+    border-color: #ffd700 !important;
+}
+
+/* Back to home button */
+.btn.tips-btn {
+    background: #00d4ff !important;  /* Sky blue */
+    color: #1e1e4d !important;
+}
+
+.btn.tips-btn:hover {
+    background: transparent !important;
+    color: #00d4ff !important;
+    border-color: #00d4ff !important;
+}
+    </style>
+</head>
+<body>
+    <div class="tips-hero">
+        <h1>🎯 How to Get Selected in Internships</h1>
+        <p>Preparation guide used by top candidates who got placed in Google, Microsoft, Amazon</p>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker">
+        <div class="progress-item">
+            <div class="progress-circle">1</div>
+            <p>HR Round</p>
+        </div>
+        <div class="progress-item">
+            <div class="progress-circle">2</div>
+            <p>Technical</p>
+        </div>
+        <div class="progress-item">
+            <div class="progress-circle">3</div>
+            <p>DSA</p>
+        </div>
+        <div class="progress-item">
+            <div class="progress-circle">4</div>
+            <p>Resume</p>
+        </div>
+        <div class="progress-item">
+            <div class="progress-circle">5</div>
+            <p>Mock Tests</p>
+        </div>
+    </div>
+
+    <div class="tips-container">
+        <!-- 1️⃣ Telephonic / HR Round -->
+        <div class="tips-category">
+            <div class="category-header">
+                <div class="category-icon">📞</div>
+                <h2>1️⃣ Telephonic / HR Round</h2>
+                <span class="difficulty-badge beginner">Beginner Friendly</span>
+            </div>
+            <ul class="tips-list">
+                <li>Speak clearly and confidently - practice with a friend</li>
+                <li>Introduce yourself in 60 seconds (Elevator Pitch)</li>
+                <li>Explain your projects briefly but impactfully</li>
+                <li>Know basic details about the company (revenue, founders, products)</li>
+                <li>Be honest about your skills - never fake it</li>
+                <li>Prepare answers for "Why should we hire you?"</li>
+                <li>Ask smart questions about company culture</li>
+            </ul>
+        </div>
+
+        <!-- 2️⃣ Face to Face / Technical Interview -->
+        <div class="tips-category">
+            <div class="category-header">
+                <div class="category-icon">💻</div>
+                <h2>2️⃣ Face to Face / Technical Interview</h2>
+                <span class="difficulty-badge intermediate">Intermediate</span>
+            </div>
+            <ul class="tips-list">
+                <li>Explain your projects in detail with architecture diagrams</li>
+                <li>Demonstrate problem solving ability step by step</li>
+                <li>Show enthusiasm to learn new technologies</li>
+                <li>Maintain eye contact and confident body language</li>
+                <li>Ask questions about the role and tech stack</li>
+                <li>Discuss trade-offs in your solutions</li>
+                <li>Be ready for system design questions for senior roles</li>
+            </ul>
+        </div>
+
+        <!-- 3️⃣ DSA / Coding Round -->
+        <div class="tips-category">
+            <div class="category-header">
+                <div class="category-icon">⚡</div>
+                <h2>3️⃣ DSA / Coding Round</h2>
+                <span class="difficulty-badge advanced">Advanced</span>
+            </div>
+            <ul class="tips-list">
+                <li>Practice arrays, strings, hashmaps, trees, graphs</li>
+                <li>Understand time & space complexity (Big O notation)</li>
+                <li>Explain your logic before writing code</li>
+                <li>Write clean, readable, modular code</li>
+                <li>Test your solution with multiple edge cases</li>
+                <li>Practice on LeetCode, HackerRank daily</li>
+                <li>Learn optimization techniques</li>
+            </ul>
+        </div>
+
+        <!-- 4️⃣ Resume Tips -->
+        <div class="tips-category">
+            <div class="category-header">
+                <div class="category-icon">📄</div>
+                <h2>4️⃣ Resume Tips</h2>
+                <span class="difficulty-badge beginner">Beginner Friendly</span>
+            </div>
+            <ul class="tips-list">
+                <li>Keep resume 1 page (no exception)</li>
+                <li>Highlight projects and skills prominently</li>
+                <li>Add GitHub and portfolio links</li>
+                <li>Use action words (built, developed, implemented, optimized)</li>
+                <li>Quantify achievements (e.g., "Improved performance by 40%")</li>
+                <li>Customize resume for each job application</li>
+                <li>Include relevant certifications</li>
+            </ul>
+        </div>
+    </div>
+   <!-- 5️⃣ Mock Interview / Practice Rounds -->
+    <div class="tips-category">
+        <div class="category-header">
+            <div class="category-icon">🎯</div>
+            <h2>5️⃣ Mock Interview / Practice Rounds</h2>
+            <span class="difficulty-badge intermediate">Intermediate</span>
+        </div>
+        <ul class="tips-list">
+            <li>Give at least 5 mock interviews before the real one</li>
+            <li>Record yourself and analyze body language & speech</li>
+            <li>Use free platforms like Pramp, InterviewBit, or PrepInsta</li>
+            <li>Practice with friends - take turns interviewing each other</li>
+            <li>Time yourself while solving coding problems</li>
+            <li>Simulate real interview pressure (camera on, no distractions)</li>
+            <li>Review recorded sessions to catch and improve mistakes</li>
+            <li>Ask for feedback and work on weak areas</li>
+        </ul>
+    </div>
+    <!-- Success Stories -->
+    <div class="success-stories">
+        <h2 style="text-align: center; font-size: 3rem; margin-bottom: 40px;">🌟 Success Stories</h2>
+        <div class="stories-slider">
+            <div class="story-card">
+                <p>"Followed these tips and got selected at Microsoft!"</p>
+                <div class="student-name">- Priya S.</div>
+                <div class="company-placed">Microsoft</div>
+            </div>
+            <div class="story-card">
+                <p>"The DSA practice tips helped me crack Google interview."</p>
+                <div class="student-name">- Rahul K.</div>
+                <div class="company-placed">Google</div>
+            </div>
+            <div class="story-card">
+                <p>"Resume tips worked like magic! Got 5 interview calls."</p>
+                <div class="student-name">- Amit R.</div>
+                <div class="company-placed">Amazon</div>
+            </div>
+            <div class="story-card">
+                <p>"HR round guide was exactly what I needed. Thank you!"</p>
+                <div class="student-name">- Neha M.</div>
+                <div class="company-placed">Flipkart</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-tips">
+        <h2 style="font-size: 2.5rem;">🎯 Prepare Well & Get Selected!</h2>
+        <p>Join 10,000+ students who cracked their dream internships using these tips</p>
+        
+        <div style="margin-top: 30px;">
+            <a href="/student" class="btn student">Student Login</a>
+            <a href="/" class="btn tips-btn" style="margin-left: 15px;">Back to Home</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 1rem;">© 2026 Interview Master - Complete Preparation Guide</p>
+    </div>
+</body>
+</html>
